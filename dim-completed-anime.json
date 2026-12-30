@@ -1,0 +1,16 @@
+{
+    "id": "dim-completed-anime",
+    "name": "Dim Completed Anime",
+    "version": "1.0.0",
+    "description": "Escurece os cards dos animes que você já completou.",
+    "author": "karloswsg",
+    "type": "plugin",
+    "language": "typescript",
+    "lang": "multi",
+    "manifestURI": "https://raw.githubusercontent.com/karloswsg/dim-plugin/main/dim-completed-anime.json",
+    "payloadURI": "https://raw.githubusercontent.com/karloswsg/dim-plugin/main/plugin.ts",
+    "plugin": {
+        "version": "1",
+        "permissions": {}
+    }
+}
