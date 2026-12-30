@@ -6,7 +6,7 @@ function init() {
             hoverOpacity: 1,    // opacidade com o mouse sobre o card
         }
 
-        const STYLE_ID = "dim-completed-anime-style"
+        const MARK = "data-dim-completed-anime"
         const CARD = `[data-media-entry-card-container][data-media-type="anime"][data-list-data*='"status":"COMPLETED"']`
         const PARTS = ["[data-media-entry-card-body]", "[data-media-entry-card-title-section]"]
 
@@ -15,17 +15,21 @@ function init() {
             `${PARTS.map(p => `${CARD}:hover ${p}`).join(", ")} { opacity: ${CONFIG.hoverOpacity}; }`,
         ].join("\n")
 
-        ctx.dom.onMainTabReady(async () => {
-            const old = await ctx.dom.queryOne(`#${STYLE_ID}`)
+        const injectStyle = async () => {
+            const old = await ctx.dom.queryOne(`style[${MARK}]`)
             if (old) old.remove()
 
             const body = await ctx.dom.queryOne("body")
             if (!body) return
 
+            // Não mude o "id": o Seanime usa o id para achar o elemento depois.
             const style = await ctx.dom.createElement("style")
-            style.setAttribute("id", STYLE_ID)
+            style.setAttribute(MARK, "true")
             style.setText(css)
             body.append(style)
-        })
+        }
+
+        ctx.dom.onReady(injectStyle)          // ao carregar o plugin ou a página
+        ctx.dom.onMainTabReady(injectStyle)   // quando outra aba vira a principal
     })
 }

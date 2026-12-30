@@ -1,7 +1,7 @@
 {
     "id": "dim-completed-anime",
     "name": "Dim Completed Anime",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Escurece os cards dos animes que você já completou.",
     "author": "karloswsg",
     "type": "plugin",
